@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Registration</title>
+</head>
+<body>
+    <main>
+        <h1>Student Registration</h1>
+
+        {% if success %}
+            <p role="status">{{ success }}</p>
+        {% endif %}
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('submit') }}" method="post">
+            <p>
+                <label for="name">Student name</label>
+                <input id="name" name="name" type="text" required>
+            </p>
+            <p>
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" min="0" required>
+            </p>
+            <p>
+                <label for="class">Class</label>
+                <input id="class" name="class" type="text" required>
+            </p>
+            <p>
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+            </p>
+            <button type="submit">Save student</button>
+        </form>
+    </main>
+</body>
+</html>
