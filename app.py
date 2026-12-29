@@ -17,9 +17,9 @@ def home():
     return render_template("index.html")
 
 
-@app.route("/api/<name>&<age>")
-def student_api(name, age):
-    return {"name": name, "age": age}
+@app.route("/api/<name>&<age>&<class>")
+def student_api(name, age,stand):
+    return {"name": name, "age": age,"class":stand}
 
 
 @app.route("/submit", methods=["POST"])
