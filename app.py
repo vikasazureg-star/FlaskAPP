@@ -17,6 +17,10 @@ def home():
     return render_template("index.html")
 
 
+@app.route("/to-do", methods=["GET"])
+def todo():
+    return render_template("to-do.html")
+
 @app.route("/api/<name>&<age>&<class>")
 def student_api(name, age,stand):
     return {"name": name, "age": age,"class":stand}

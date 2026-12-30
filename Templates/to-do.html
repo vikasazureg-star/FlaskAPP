@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>To-Do List</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, sans-serif;
+            color: #172033;
+            background: #f3f6fb;
+        }
+
+        body {
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+
+        main {
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        .panel {
+            padding: 1.5rem;
+            border: 1px solid #dce3ee;
+            border-radius: 0.75rem;
+            background: #fff;
+            box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 6%);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        label {
+            display: grid;
+            gap: 0.4rem;
+            font-weight: 600;
+        }
+
+        input,
+        textarea,
+        button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0.7rem 0.8rem;
+            border: 1px solid #b8c3d4;
+            border-radius: 0.4rem;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 7rem;
+            resize: vertical;
+        }
+
+        button {
+            border-color: #2457c5;
+            background: #2457c5;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1946a7;
+        }
+
+        #items {
+            display: grid;
+            gap: 0.75rem;
+            padding: 0;
+            list-style: none;
+        }
+
+        #items li {
+            padding: 1rem;
+            border: 1px solid #dce3ee;
+            border-radius: 0.5rem;
+            background: #fff;
+        }
+
+        #items p {
+            margin-bottom: 0;
+            white-space: pre-wrap;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="panel" aria-labelledby="page-title">
+            <h1 id="page-title">To-Do List</h1>
+            <form id="todo-form" action="{{ url_for('submit') }}" method="post">
+                <label for="item-name">
+                    Item Name
+                    <input id="item-name" name="item_name" type="text" required>
+                </label>
+                <label for="item-description">
+                    Item Description
+                    <textarea id="item-description" name="item_description" required></textarea>
+                </label>
+                <button type="submit">Add Item</button>
+            </form>
+        </section>
+        <ul id="items" aria-live="polite"></ul>
+        <a class="back-link" href="{{ url_for('home') }}">Back to Student Registration</a>
+    </main>    
+</body>
+</html>
