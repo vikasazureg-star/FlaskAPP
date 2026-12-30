@@ -30,12 +30,17 @@ def student_api(name, age,stand):
 @app.route("/submittodoitem", methods=["POST"])
 def submit_todo_item():
     item = {
+        "itemId": request.form.get("itemId", "").strip(),
+        "itemUuid": request.form.get("itemUuid", "").strip(),
+        "itemHash": request.form.get("itemHash", "").strip(),
         "itemName": request.form.get("itemName", "").strip(),
         "itemDescription": request.form.get("itemDescription", "").strip(),
     }
 
     if not all(item.values()):
-        return {"error": "Item name and item description are required."}, 400
+        return {
+            "error": "Item ID, UUID, hash, name, and description are required."
+        }, 400
 
     if todo_collection is None:
         return {"error": "MongoDB is not configured. Set MONGO_URI."}, 500
