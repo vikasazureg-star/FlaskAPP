@@ -9,6 +9,7 @@ load_dotenv()
 mongo_uri = os.getenv("MONGO_URI")
 client = MongoClient(mongo_uri, serverSelectionTimeoutMS=8000) if mongo_uri else None
 collection = client.CollegeDB.College if client else None
+todo_collection = client.CollegeDB.ToDoItems if client else None
 app = Flask(__name__, template_folder="Templates")
 
 
@@ -20,6 +21,31 @@ def home():
 @app.route("/api/<name>&<age>&<class>")
 def student_api(name, age,stand):
     return {"name": name, "age": age,"class":stand}
+
+
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    item = {
+        "itemName": request.form.get("itemName", "").strip(),
+        "itemDescription": request.form.get("itemDescription", "").strip(),
+    }
+
+    if not all(item.values()):
+        return {"error": "Item name and item description are required."}, 400
+
+    if todo_collection is None:
+        return {"error": "MongoDB is not configured. Set MONGO_URI."}, 500
+
+    try:
+        result = todo_collection.insert_one(item)
+    except ServerSelectionTimeoutError:
+        app.logger.exception("Could not connect to MongoDB while saving a to-do item.")
+        return {"error": "Could not connect to MongoDB."}, 503
+
+    return {
+        "message": "To-do item saved successfully.",
+        "item_id": str(result.inserted_id),
+    }, 201
 
 
 @app.route("/submit", methods=["POST"])
